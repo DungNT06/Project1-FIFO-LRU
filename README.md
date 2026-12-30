@@ -63,3 +63,18 @@ Với cache rỗng, mỗi yêu cầu là một hit hoặc một miss. Tỷ lệ 
 Thời gian benchmark chỉ đo vòng lặp truy cập cache trong RAM. Kết quả thời gian thay đổi theo máy và tải hệ thống. Chuỗi ngẫu nhiên có thể khác giữa các thư viện chuẩn C++ dù dùng cùng seed.
 
 Trong thí nghiệm đổi nhóm nhiều lần, `period=0` nghĩa là nhóm cố định. Với `period=1000`, mỗi thuật toán có 999 lần đổi trên một triệu yêu cầu. Một lần đổi được tính là phục hồi nếu có ba cửa sổ 100 yêu cầu liên tiếp đạt ít nhất 95% số hit của cửa sổ đối chứng cùng vị trí, cùng thuật toán và seed. Tỷ lệ phục hồi tính trên số lần đổi.
+
+## Kiểm thử với tham số tùy chọn
+
+`quick.cmd` nhận lần lượt số ô cache, số yêu cầu và kiểu truy cập. Hai thuật toán dùng cùng chuỗi, bắt đầu với cache rỗng.
+
+```powershell
+.\quick.cmd 3 6 sample
+.\quick.cmd 500 10000 locality
+.\quick.cmd 100 10000 locality
+.\quick.cmd 100 100000 locality
+```
+
+Dung lượng từ 1 đến 2.000 ô. Kiểu `sample` lấy từ 1 đến 12 yêu cầu đầu trong chuỗi mẫu. Các kiểu `locality`, `uniform` và `sequential` nhận từ 1 đến 1.000.000 yêu cầu. Hai kiểu ngẫu nhiên dùng seed 42.
+
+[Báo cáo tổng kết](docs/Project_1_Tong_ket_7_tuan.docx) trình bày kết quả kiểm thử tùy chọn ở Bảng 18.
